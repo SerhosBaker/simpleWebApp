@@ -81,6 +81,13 @@ tasks.withType<Test> {
     useJUnitPlatform()
 }
 
+tasks.register<JavaExec>("bootRunLab") {
+    group = "application"
+    description = "Запуск Kafka-лаборатории на локальном брокере (без БД/QA)"
+    mainClass.set("ru.smarkov.demo.kafkalab.LabApplication")
+    classpath = sourceSets.main.get().runtimeClasspath
+}
+
 // jOOQ configuration
 jooq {
     version.set("3.19.18")
@@ -94,7 +101,7 @@ jooq {
                     driver = "org.postgresql.Driver"
                     url = "jdbc:postgresql://admin-qa-invest-social-education-1.ix-m5.pg-test.tcsbank.ru:5432/admin_qa2"
                     user = "admin_rw"
-                    password = "changeit"
+                    password = "{EDUCATION_ADMIN_DB_PASS}"
                 }
                 generator.apply {
                     database.apply {

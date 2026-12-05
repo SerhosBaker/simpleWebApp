@@ -6,6 +6,7 @@ import org.apache.kafka.clients.producer.ProducerRecord;
 import org.apache.kafka.common.PartitionInfo;
 import org.apache.kafka.common.TopicPartition;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -28,7 +29,7 @@ import static java.util.UUID.randomUUID;
 @Controller
 @RestController
 @RequestMapping("/course")
-
+@Profile("!lab")
 public class CourseController {
     public static final String EDUCATION_ACTIVITY_PROGRESS_TOPIC = "education.activity-progress";
 

@@ -1,0 +1,55 @@
+### Эксперимент A: RecordTooLarge (max.request.size проверяется по НЕсжатому размеру)
+### 2MB сообщения, лимит 1MB -> RecordTooLargeException
+POST http://localhost:8081/lab/send
+Content-Type: application/json
+
+{
+  "topic": "lab.topic",
+  "sizeMb": 2,
+  "compressible": true,
+  "compression": "none",
+  "maxRequestSize": 1048576
+}
+
+###
+### Эксперимент A2: тот же 2MB, но лимит поднят до 4MB -> успех
+POST http://localhost:8081/lab/send
+Content-Type: application/json
+
+{
+  "topic": "lab.topic",
+  "sizeMb": 2,
+  "compressible": true,
+  "compression": "none",
+  "maxRequestSize": 4194304
+}
+
+###
+### Эксперимент B: byte-rate pacing. 3MB сообщения, капаем 1MB/с -> должно занять ~3 сек
+POST http://localhost:8081/lab/send
+Content-Type: application/json
+
+{
+  "topic": "lab.topic",
+  "sizeMb": 3,
+  "compressible": false,
+  "paced": true,
+  "bytesPerSecond": 1048576
+}
+
+###
+### Эксперимент C: acks=1 + идемпотентность=true -> ConfigException на старте продюсера
+POST http://localhost:8081/lab/send
+Content-Type: application/json
+
+{
+  "topic": "lab.topic",
+  "sizeMb": 1,
+  "compressible": true,
+  "acks": "1",
+  "idempotent": true
+}
+
+###
+### Проверка доставки: читаем последние сообщения из топика
+GET http://localhost:8081/lab/consume?topic=lab.topic&max=5

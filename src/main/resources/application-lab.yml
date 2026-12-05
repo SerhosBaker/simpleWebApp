@@ -1,0 +1,10 @@
+server:
+  port: 8081
+
+logging:
+  level:
+    org.apache.kafka: INFO
+
+kafka:
+  lab:
+    bootstrap-servers: localhost:9092

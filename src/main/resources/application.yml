@@ -4,7 +4,7 @@ spring:
     url: jdbc:postgresql://admin-qa-invest-social-education-1.ix-m5.pg-test.tcsbank.ru:5432/invest_education_admin?ApplicationName=${spring.application.name}
     driverClassName: org.postgresql.Driver
     username: admin_rw
-    password: changeit
+    password: {EDUCATION_ADMIN_DB_PASS}
     hikari:
       pool_name: social_education_admin
       maximum-pool-size: 1
